@@ -1126,6 +1126,11 @@ public class KotlinMetadataInitializer
         return KotlinEffectType.RETURNS_CONSTANT;
       case RETURNS_NOT_NULL:
         return KotlinEffectType.RETURNS_NOT_NULL;
+        // Kotlin 2.5 新增的契约效果类型：不映射会让读取 kotlin-stdlib 2.5 的类时直接抛异常。
+      case RETURNS_RESULT_OF:
+        return KotlinEffectType.RETURNS_RESULT_OF;
+      case RETURNS_PARAMETER:
+        return KotlinEffectType.RETURNS_PARAMETER;
       default:
         throw new UnsupportedOperationException("Encountered unknown enum value for KmEffectType.");
     }

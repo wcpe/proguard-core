@@ -31,7 +31,10 @@ tasks.withType(KotlinCompile).configureEach {
 }
 
 tasks.withType(KotlinCompilationTask.class).configureEach {
-	it.compilerOptions.languageVersion = KotlinVersion.KOTLIN_2_0
+	// 语言级别随 Kotlin 编译器版本上调：Kotlin 2.5 已不接受 2.0（下限为 2.2），
+	// 继续钉 2.0 会让整个模块在编译期直接失败。这里取编译器允许的最低级别，
+	// 语义上仍是最保守的选项，不引入新语言特性。
+	it.compilerOptions.languageVersion = KotlinVersion.KOTLIN_2_2
 }
 
 tasks.withType(Javadoc).configureEach {

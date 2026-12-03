@@ -22,4 +22,11 @@ enum class KotlinEffectType {
     RETURNS_CONSTANT,
     CALLS,
     RETURNS_NOT_NULL,
+
+    // Kotlin 2.5 在 kotlin.metadata.KmEffectType 中新增的两个契约效果类型。
+    // 缺了它们，读取到使用这两个效果的类时会在 convertKmEffectType 里抛
+    // UnsupportedOperationException，表现为混淆阶段直接失败（如 kotlin-stdlib 2.5.0 的
+    // kotlin/ContextParametersKt__ContextKt.class）。
+    RETURNS_RESULT_OF,
+    RETURNS_PARAMETER,
 }

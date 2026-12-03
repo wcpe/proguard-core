@@ -388,6 +388,14 @@ public class KotlinMetadataWriter
         case RETURNS_NOT_NULL:
           effectType = KmEffectType.RETURNS_NOT_NULL;
           break;
+          // 与 KotlinMetadataInitializer 的读取侧保持对称：Kotlin 2.5 的两个新效果类型
+          // 必须能写回，否则混淆后的产物会丢掉（或直接抛异常中断于）这两个契约效果。
+        case RETURNS_RESULT_OF:
+          effectType = KmEffectType.RETURNS_RESULT_OF;
+          break;
+        case RETURNS_PARAMETER:
+          effectType = KmEffectType.RETURNS_PARAMETER;
+          break;
         default:
           throw new UnsupportedOperationException(
               "Encountered unknown enum value for KotlinEffectType.");
